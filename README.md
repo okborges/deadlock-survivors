@@ -8,6 +8,8 @@ _English: a free, non-commercial, open source fan game in the "survivors" genre 
 
 ## Como jogar
 
+**Jogue no navegador:** https://okborges.github.io/deadlock-survivors/
+
 - **W A S D** — mover
 - **Mouse** — mirar (o tiro é automático)
 - **R** ou **clique** — reiniciar depois do game over
