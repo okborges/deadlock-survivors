@@ -1,5 +1,5 @@
 import Phaser from 'phaser';
-import { PLAYER, TEXTURES, WEAPON, WORLD } from './config';
+import { HEALTH_ORB, PLAYER, SOULS, TEXTURES, WEAPON, WORLD } from './config';
 
 /**
  * Gera texturas simples por código, enquanto ainda não temos pixel art.
@@ -48,6 +48,23 @@ export function generatePlaceholderTextures(scene: Phaser.Scene): void {
   // Projétil.
   g.fillStyle(WEAPON.bulletColor).fillRect(0, 0, WEAPON.bulletSize, WEAPON.bulletSize);
   g.generateTexture(TEXTURES.bullet, WEAPON.bulletSize, WEAPON.bulletSize);
+  g.clear();
+
+  // Soul: bolinha azul com um brilho no canto.
+  const r = SOULS.orbSize / 2;
+  g.fillStyle(SOULS.orbColor).fillCircle(r, r, r);
+  g.fillStyle(SOULS.orbHighlightColor).fillRect(r - 2, r - 2, 2, 2);
+  g.generateTexture(TEXTURES.soul, SOULS.orbSize, SOULS.orbSize);
+  g.clear();
+
+  // Orbe de vida: bolinha vermelha com um "+" branco no centro.
+  const hs = HEALTH_ORB.size;
+  const hr = hs / 2;
+  g.fillStyle(HEALTH_ORB.color).fillCircle(hr, hr, hr);
+  g.fillStyle(HEALTH_ORB.plusColor);
+  g.fillRect(hr - 1, 2, 2, hs - 4); // traço vertical
+  g.fillRect(2, hr - 1, hs - 4, 2); // traço horizontal
+  g.generateTexture(TEXTURES.healthOrb, hs, hs);
 
   g.destroy();
 }

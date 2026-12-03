@@ -1,10 +1,13 @@
 import Phaser from 'phaser';
 import { PLAYER, TEXTURES } from '../config';
+import type { PlayerStats } from '../systems/Upgrades';
 
 type MoveKeys = Record<'up' | 'down' | 'left' | 'right', Phaser.Input.Keyboard.Key>;
 
 export class Player extends Phaser.Physics.Arcade.Sprite {
   hp: number = PLAYER.maxHp;
+  maxHp: number = PLAYER.maxHp;
+  speed: number = PLAYER.speed;
   /** Ângulo da mira em radianos (atualizado todo frame). */
   aimAngle = 0;
 
@@ -39,7 +42,7 @@ export class Player extends Phaser.Physics.Arcade.Sprite {
       Number(this.keys.right.isDown) - Number(this.keys.left.isDown),
       Number(this.keys.down.isDown) - Number(this.keys.up.isDown),
     ).normalize();
-    this.setVelocity(dir.x * PLAYER.speed, dir.y * PLAYER.speed);
+    this.setVelocity(dir.x * this.speed, dir.y * this.speed);
 
     // Mira: posição do mouse convertida para coordenadas do mundo.
     const pointer = this.scene.input.activePointer;
@@ -47,6 +50,20 @@ export class Player extends Phaser.Physics.Arcade.Sprite {
     this.aimAngle = Phaser.Math.Angle.Between(this.x, this.y, target.x, target.y);
 
     this.gun.setPosition(this.x, this.y).setRotation(this.aimAngle);
+  }
+
+  /** Atualiza velocidade e vida máxima; o que a vida máxima aumentar também é curado. */
+  applyStats(stats: PlayerStats): void {
+    this.speed = stats.speed;
+    const gained = stats.maxHp - this.maxHp;
+    this.maxHp = stats.maxHp;
+    this.hp = Phaser.Math.Clamp(this.hp + Math.max(0, gained), 0, this.maxHp);
+  }
+
+  /** Restaura vida sem passar da vida máxima. */
+  heal(amount: number): void {
+    if (this.isDead) return;
+    this.hp = Math.min(this.maxHp, this.hp + amount);
   }
 
   /** Aplica dano respeitando a invencibilidade temporária. Retorna true se o dano foi aplicado. */

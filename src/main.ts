@@ -1,6 +1,7 @@
 import Phaser from 'phaser';
 import { GameScene } from './scenes/GameScene';
 import { HudScene } from './scenes/HudScene';
+import { ShopScene } from './scenes/ShopScene';
 
 const game = new Phaser.Game({
   type: Phaser.AUTO,
@@ -16,7 +17,7 @@ const game = new Phaser.Game({
     default: 'arcade',
     arcade: { debug: false },
   },
-  scene: [GameScene, HudScene],
+  scene: [GameScene, HudScene, ShopScene],
 });
 
 // Só em desenvolvimento: acesse `window.game` no console do navegador para depurar.
