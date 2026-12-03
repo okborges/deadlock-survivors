@@ -54,6 +54,69 @@ export const SPAWNER = {
   spawnMargin: 60, // distância extra fora da tela onde os inimigos nascem
 } as const;
 
+/** Souls: a moeda do jogo, gasta na loja. */
+export const SOULS = {
+  killReward: 1, // souls ganhas na hora, ao matar um inimigo
+  orbValue: 1, // souls ganhas ao coletar a bolinha que o inimigo deixa cair
+  orbSize: 6, // diâmetro da bolinha, em pixels
+  orbColor: 0x3fa9ff,
+  orbHighlightColor: 0xc8ecff,
+  magnetRadius: 40, // a partir desta distância a bolinha voa até o jogador
+  magnetSpeed: 260,
+  poolSize: 400, // máximo de bolinhas no chão ao mesmo tempo
+} as const;
+
+/** Orbe de vida: cai a cada X abates e cura o jogador ao ser coletado. */
+export const HEALTH_ORB = {
+  killsPerDrop: 10, // a cada quantos abates cai uma orbe
+  heal: 10, // quanto de vida a orbe restaura
+  size: 10, // diâmetro da bolinha, em pixels
+  color: 0xe8384f,
+  plusColor: 0xffffff,
+  magnetRadius: 40, // a partir desta distância a orbe voa até o jogador (só se ele estiver ferido)
+  magnetSpeed: 260,
+  poolSize: 50,
+} as const;
+
+/**
+ * Itens da loja (tecla B). Cada compra sobe 1 nível do item.
+ * Custo do nível N (começando em 0) = baseCost + costPerLevel * N.
+ */
+export const UPGRADES = {
+  fireRate: {
+    name: 'Velocidade de tiro',
+    description: '-25 ms entre tiros',
+    baseCost: 5,
+    costPerLevel: 5,
+    maxLevel: 8,
+    perLevel: -25, // somado a WEAPON.fireRateMs
+  },
+  damage: {
+    name: 'Dano do projétil',
+    description: '+1 de dano',
+    baseCost: 8,
+    costPerLevel: 6,
+    maxLevel: 10,
+    perLevel: 1, // somado a WEAPON.damage
+  },
+  moveSpeed: {
+    name: 'Velocidade',
+    description: '+15 de velocidade de movimento',
+    baseCost: 5,
+    costPerLevel: 4,
+    maxLevel: 8,
+    perLevel: 15, // somado a PLAYER.speed
+  },
+  maxHp: {
+    name: 'Mais vida',
+    description: '+20 de vida máxima (e cura 20)',
+    baseCost: 6,
+    costPerLevel: 4,
+    maxLevel: 10,
+    perLevel: 20, // somado a PLAYER.maxHp
+  },
+} as const;
+
 export const WORLD = {
   grassTileSize: 16,
 } as const;
@@ -69,6 +132,8 @@ export const TEXTURES = {
   gun: 'gun',
   enemy: 'enemy',
   bullet: 'bullet',
+  soul: 'soul',
+  healthOrb: 'health-orb',
 } as const;
 
 /** Chaves das animações criadas em GameScene. */

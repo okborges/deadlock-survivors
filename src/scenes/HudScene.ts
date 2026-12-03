@@ -1,9 +1,11 @@
 import Phaser from 'phaser';
 import { PLAYER } from '../config';
+import { getSouls } from '../systems/Upgrades';
 
 /** Chaves do registry que a GameScene escreve e a HUD lê. */
 export const HUD_KEYS = {
   hp: 'hud.hp',
+  maxHp: 'hud.maxHp',
   kills: 'hud.kills',
   timeMs: 'hud.timeMs',
   gameOver: 'hud.gameOver',
@@ -45,6 +47,8 @@ export class HudScene extends Phaser.Scene {
 
   update(): void {
     const hp = this.registry.get(HUD_KEYS.hp) ?? PLAYER.maxHp;
+    const maxHp = this.registry.get(HUD_KEYS.maxHp) ?? PLAYER.maxHp;
+    const souls = getSouls(this.registry);
     const kills = this.registry.get(HUD_KEYS.kills) ?? 0;
     const timeMs = this.registry.get(HUD_KEYS.timeMs) ?? 0;
 
@@ -52,7 +56,9 @@ export class HudScene extends Phaser.Scene {
     const mm = String(Math.floor(totalSec / 60)).padStart(2, '0');
     const ss = String(totalSec % 60).padStart(2, '0');
 
-    this.stats.setText(`HP ${hp}/${PLAYER.maxHp}\nAbates ${kills}\nTempo ${mm}:${ss}`);
+    this.stats.setText(
+      `HP ${hp}/${maxHp}\nSouls ${souls}  (B: loja)\nAbates ${kills}\nTempo ${mm}:${ss}`,
+    );
 
     this.gameOverText
       .setVisible(Boolean(this.registry.get(HUD_KEYS.gameOver)))
